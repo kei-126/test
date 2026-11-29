@@ -212,7 +212,7 @@ function startCounter(){
    views.textContent=fmt(n);
    if(likes) likes.textContent=fmt(Math.max(1,Math.floor(n*.043)));
    if(n>=528431){clearInterval(counter);counter=null}
- },350);
+ },330);
 }
 function seed(){
  box.innerHTML=''; seen=0;
@@ -222,13 +222,18 @@ video.addEventListener('timeupdate',()=>{
  const sec=Math.floor(video.currentTime);
  if(sec!==lastSecond){
   lastSecond=sec;
-  // denser comments after the opening
   add(sec);
-  if(sec>4 && sec%2===0) setTimeout(()=>add(sec),250);
-  if(sec>10 && sec%5===0) setTimeout(()=>add(sec),600);
  }
 });
 video.addEventListener('ended',()=>{lastSecond=-1});
+let commentTicker=setInterval(()=>{
+ if(!video.paused && !video.ended){
+   const sec=Math.floor(video.currentTime||0);
+   add(sec);
+   if(Math.random()>.55) setTimeout(()=>add(sec),150);
+ }
+},420);
+
 video.addEventListener('play',()=>{if(!counter)startCounter()});
 reset?.addEventListener('click',()=>{startCounter();video.currentTime=0;video.play()});
 seed(); startCounter();
