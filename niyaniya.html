@@ -11,9 +11,9 @@ button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee
 @media(max-width:800px){.top{display:none}.head{height:58px;padding:0 15px}.logo{font-size:21px}.search{width:43px;margin-left:auto}.search:after{right:17px}.search:before{right:12px}.layout{display:block;padding:0}.right{display:none}.player{border-radius:0}.toolbar{padding:0 10px}.pill:nth-child(n+5){display:none}.title{font-size:19px;margin:5px 15px 8px}.meta{margin:0 15px}.creator,.tags{margin-left:15px;margin-right:15px}.reset{display:none}}
 
 /* MV comment layout */
-.right{min-width:0}
-.ad,.comments{display:none!important}
-.commentPanel{height:min(550px,calc((100vw - 527px)*.5625));min-height:420px;background:#fff;border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
+.right{min-width:0;align-self:stretch}
+.ad,.comments,.recHead,.rec{display:none!important}
+.commentPanel{height:100%;min-height:650px;background:#fff;border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
 .commentHeader{height:52px;flex:0 0 52px;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 18px;gap:13px;font-size:14px}
 .commentHeader .upmark{font-size:23px;line-height:1;transform:translateY(3px)}
 .commentHeader .dots{margin-left:auto;font-weight:900;letter-spacing:2px}
@@ -44,8 +44,7 @@ button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee
   <div class="commentHeader"><span class="upmark">⌃</span><b>コメントリスト</b><span class="dots">•••</span></div>
   <div class="commentScroll" id="commentScroll"></div>
 </div>
-<div class="recHead"><span class="badge">おすすめ</span><span>投稿動画</span></div>
-<div class="rec"><div class="thumb">DANCE VIDEO</div><div><div class="rt">おすすめの踊ってみた動画</div><div class="rm">2026/11/28　再生 7.1万　コメント 744</div></div></div>
+</div>
 </aside></main>
 <button class="reset" id="reset">RESET COUNTER</button>
 <script>
@@ -59,10 +58,10 @@ let counter=null, seen=0, lastSecond=-1, track=0;
 const pool=[
 "うぽつ","うぽつー","待ってた","きたああああ","好き","かっこいい！",
 "振付めっちゃ好き","ここ好き","衣装いいな","動き綺麗すぎる","これは伸びる",
-"何回でも見れる","サビ好きすぎる","神コラボ","888888888888","最高",
+"何回でも見れる","サビ好きすぎる","888888888888","最高",
 "キレやばい","表情いい","ここ気持ちいい","もっと伸びろ","すごい",
 "この振り好き","中毒性ある","ループ止まらん","初見だけど好き","天才か",
-"編集もいいな","この5人いい","ラスサビ最高","88888888"
+"編集もいいな","ラスサビ最高","88888888"
 ];
 function row(text,sec){
  const d=document.createElement('div'); d.className='crow';
@@ -95,7 +94,7 @@ function startCounter(){
 }
 function seed(){
  box.innerHTML=''; seen=0;
- ["うぽつ@心愛","うぽつ","うぽつ","神コラボ","ちっさいの。さんウィンク史上最多動画","うぽつー","うぽつ","うぽつ"].forEach((x,i)=>row(x,i<2?1:Math.floor(i/2)+1));
+ ["うぽつ@心愛","うぽつ","うぽつ","ちっさいの。さんウィンク史上最多動画","うぽつー","うぽつ","うぽつ"].forEach((x,i)=>row(x,i<2?1:Math.floor(i/2)+1));
 }
 video.addEventListener('timeupdate',()=>{
  const sec=Math.floor(video.currentTime);
