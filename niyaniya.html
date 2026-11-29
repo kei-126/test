@@ -3,88 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#242424">
 <title>ニヤニヤ動画</title>
 <style>
-*{box-sizing:border-box} body{margin:0;background:#eee;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans JP",Arial,sans-serif;color:#222}
-.app{width:min(100%,710px);margin:auto;background:#fff;min-height:100vh}
-.top{height:76px;background:#242424;color:#fff;display:flex;align-items:end;padding:0 20px 15px;gap:14px}
-.tv{font-size:31px;line-height:1}.divider{width:2px;height:40px;background:#555}.logo{font-weight:800;font-size:27px;letter-spacing:-2px;white-space:nowrap}
-.top .spacer{flex:1}.search{font-size:35px;line-height:1}.avatar{width:39px;height:39px;border-radius:50%;background:#eee;color:#aaa;display:grid;place-items:center;font-size:21px}
-.player{height:355px;background:#050505;position:relative;overflow:hidden;display:flex;align-items:center}
-.player img{width:100%;height:100%;object-fit:cover;opacity:.92}
-.fakecomments{position:absolute;inset:0;color:#fff;font-weight:800;font-size:24px;text-shadow:1px 1px 2px #000;pointer-events:none}
-.fakecomments span{position:absolute;white-space:nowrap}.c1{top:8px;left:38px}.c2{top:54px;right:24px}.c3{top:104px;left:145px}.c4{top:158px;right:58px}.c5{top:210px;left:72px}
-.commentbar{height:62px;display:flex;align-items:center;padding:8px 16px;border-bottom:1px solid #ddd;box-shadow:0 2px 5px #ddd}
-.input{height:42px;background:#eee;border-radius:24px;flex:1;color:#aaa;font-size:18px;font-weight:700;display:flex;align-items:center;padding:0 22px}
-.commentcount{width:65px;text-align:center;font-size:15px}.bubble{font-size:30px;line-height:30px}
-.info{padding:14px 22px 4px;position:relative}.title{font-size:27px;line-height:1.3;font-weight:900;padding-right:76px;letter-spacing:-.5px}
-.meta{display:flex;gap:13px;align-items:center;color:#666;font-size:17px;margin-top:12px;font-weight:600;white-space:nowrap}
-.heart{position:absolute;right:20px;top:12px;width:66px;height:88px;border:1px solid #ddd;border-radius:38px;display:grid;place-items:center;font-size:34px}.heart small{font-size:14px;margin-top:-22px}
-.creator{display:flex;align-items:center;padding:20px 22px 14px;gap:14px}.creatorpic{width:57px;height:57px;border-radius:50%;background:linear-gradient(135deg,#333,#bbb);display:grid;place-items:center;color:#fff;font-weight:800}.name{font-size:21px;font-weight:800}.follow{margin-left:auto;border:0;border-radius:28px;background:#0a91f5;color:#fff;font-weight:800;font-size:18px;padding:13px 25px}
-.support{margin:4px 22px 22px;border:1px solid #ddd;border-radius:13px;height:92px;display:flex;align-items:center;padding:0 27px;gap:18px;font-size:18px;font-weight:800}.support .flag{font-size:31px}.register{margin-left:auto;background:#0a91f5;color:#fff;border-radius:23px;padding:10px 20px}
-.actions{display:flex;justify-content:space-around;text-align:center;padding:7px 12px 25px;color:#333}.act{font-size:14px;font-weight:700;min-width:62px}.ico{font-size:29px;height:39px}
-.tags{padding:13px 22px 35px}.taghead{display:flex;align-items:center;font-size:24px;font-weight:900;margin-bottom:20px}.edit{margin-left:auto;background:#eee;border-radius:24px;padding:8px 16px;font-size:16px}
-.tagrow{display:flex;gap:12px;flex-wrap:wrap}.tag{background:#eee;border-radius:23px;padding:9px 17px;font-size:16px;font-weight:700}
-.note{padding:18px 22px 35px;color:#999;font-size:12px;border-top:1px solid #eee}
-
-.video-placeholder{background:#080808;justify-content:center}
-.video-ready{text-align:center;color:#777}
-.playmark{width:68px;height:68px;border:2px solid #666;border-radius:50%;display:grid;place-items:center;padding-left:5px;font-size:30px;margin:0 auto 10px}
-.readytext{font-size:14px;letter-spacing:.15em}
-
+:root{--blue:#0095f6;--ink:#202020;--muted:#666;--chip:#ececec}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+body{display:flex;justify-content:center}
+.phone{width:100%;max-width:710px;min-height:100vh;background:#fff;overflow:hidden}
+.header{height:156px;background:#242424;color:white;padding-top:max(22px,env(safe-area-inset-top));display:flex;align-items:flex-end;padding-left:22px;padding-right:22px;padding-bottom:16px}
+.brandmark{font-size:35px;margin-right:16px;transform:scaleX(1.1)}
+.vline{height:43px;width:2px;background:#555;margin-right:18px}
+.logo{font-size:29px;font-weight:900;letter-spacing:-2px;white-space:nowrap}
+.header-right{margin-left:auto;display:flex;gap:28px;align-items:center}
+.search{width:35px;height:35px;border:4px solid white;border-radius:50%;position:relative}
+.search:after{content:"";position:absolute;width:14px;height:4px;background:#fff;right:-10px;bottom:-5px;transform:rotate(48deg);border-radius:4px}
+.face{width:44px;height:44px;background:#eee;border-radius:50%;color:#aaa;display:grid;place-items:center;font-size:25px}
+.video{height:399px;background:#050505;display:block;position:relative;overflow:hidden}
+.video:after{content:none}
+.video:before{content:none}
+.movie{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.comment{height:88px;padding:12px 15px;display:flex;align-items:center;border-bottom:1px solid #ddd;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.comment-input{height:58px;border-radius:32px;background:#eee;flex:1;display:flex;align-items:center;padding-left:31px;color:#999;font-size:25px;font-weight:700}
+.comment-num{width:72px;text-align:center;font-size:16px}.comment-icon{width:33px;height:26px;background:#444;border-radius:5px;margin:0 auto 5px;position:relative}.comment-icon:after{content:"";position:absolute;right:4px;bottom:-7px;border-width:7px 0 0 7px;border-style:solid;border-color:transparent transparent transparent #444}
+.detail{position:relative;padding:13px 92px 5px 22px}
+.title{font-size:27px;font-weight:900;line-height:1.25;letter-spacing:-1px;min-height:68px}
+.stats{display:flex;gap:13px;align-items:center;color:#666;font-weight:650;font-size:17px;white-space:nowrap;margin-top:9px}
+.stats b{color:#333}.like{position:absolute;right:18px;top:13px;width:72px;height:91px;border:1px solid #ddd;border-radius:42px;text-align:center;padding-top:12px}.like .h{font-size:39px;line-height:42px;font-family:Arial;font-weight:300}.like strong{font-size:16px}
+.author{height:111px;padding:20px 22px 12px;display:flex;align-items:center}
+.avatar{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 55% 35%,#ddd 0 16%,#9b9b9b 17% 33%,#333 34% 100%);border:1px solid #eee}
+.author-name{font-size:22px;font-weight:900;margin-left:18px}.follow{margin-left:auto;background:var(--blue);color:white;border:0;border-radius:27px;font-size:18px;font-weight:800;padding:13px 24px}
+.support{height:105px;margin:0 22px;border:1px solid #d7d7d7;border-radius:13px;display:flex;align-items:center;padding:0 28px;font-size:18px;font-weight:800}
+.flag{font-size:33px;margin-right:20px}.reg{margin-left:auto;background:var(--blue);color:#fff;border-radius:24px;padding:10px 20px}
+.actions{height:142px;display:flex;align-items:center;justify-content:space-between;padding:7px 31px 0;overflow:hidden}
+.action{text-align:center;min-width:64px;font-size:14px;font-weight:700;white-space:nowrap}.ai{height:48px;display:grid;place-items:center;font-size:31px;font-weight:900}
+.tags{padding:5px 22px 36px}.tag-title{height:70px;display:flex;align-items:center;font-size:24px;font-weight:900}.edit{margin-left:auto;background:#eee;border-radius:25px;padding:9px 17px;font-size:16px}
+.chips{display:flex;gap:13px;flex-wrap:wrap}.chip{background:var(--chip);border-radius:24px;padding:9px 17px;font-size:16px;font-weight:800}
+.footnote{font-size:11px;color:#aaa;text-align:center;padding:10px 15px 28px}
 @media(max-width:520px){
- .top{height:72px;padding:0 15px 13px}.logo{font-size:24px}.player{height:50vw;min-height:235px;max-height:355px}
- .fakecomments{font-size:20px}.title{font-size:23px}.meta{font-size:14px;gap:9px}.info{padding-left:18px}.creator{padding-left:18px;padding-right:18px}
- .support{margin-left:18px;margin-right:18px}.actions{overflow:hidden;justify-content:space-between}.tags{padding-left:18px;padding-right:18px}
+ .phone{max-width:none}
+ .header{height:88px;padding:calc(env(safe-area-inset-top) + 10px) 17px 12px}
+ .brandmark{font-size:28px;margin-right:12px}.vline{height:39px;margin-right:14px}.logo{font-size:25px}
+ .header-right{gap:23px}.face{width:39px;height:39px}.search{width:31px;height:31px;border-width:3px}
+ .video{height:56vw;min-height:245px;max-height:399px}
+ .comment{height:67px;padding:8px 14px}.comment-input{height:46px;font-size:20px;padding-left:25px}.comment-num{width:61px;font-size:14px}.comment-icon{width:29px;height:23px}
+ .detail{padding:12px 78px 3px 18px}.title{font-size:22px;min-height:auto}.stats{font-size:14px;gap:9px;overflow:hidden}.like{right:13px;width:62px;height:79px}.like .h{font-size:34px}
+ .author{height:92px;padding:14px 18px}.avatar{width:51px;height:51px}.author-name{font-size:19px;margin-left:14px}.follow{font-size:16px;padding:11px 19px}
+ .support{height:86px;margin:0 18px;padding:0 21px;font-size:16px}.flag{font-size:28px;margin-right:13px}.reg{padding:9px 15px}
+ .actions{height:124px;padding:5px 18px 0;gap:16px;overflow-x:auto}.actions::-webkit-scrollbar{display:none}.action{font-size:12px}.ai{font-size:27px}
+ .tags{padding:0 18px 28px}.tag-title{height:62px;font-size:21px}.edit{font-size:14px;padding:8px 14px}.chips{gap:10px}.chip{font-size:14px;padding:8px 14px}
 }
 </style>
 </head>
 <body>
-<main class="app">
-<header class="top">
- <div class="tv">▣</div><div class="divider"></div><div class="logo">ニヤニヤ動画</div>
- <div class="spacer"></div><div class="search">⌕</div><div class="avatar">☺</div>
-</header>
+<main class="phone">
+ <header class="header">
+   <div class="brandmark">▣</div><div class="vline"></div><div class="logo">ニヤニヤ動画</div>
+   <div class="header-right"><div class="search"></div><div class="face">☺</div></div>
+ </header>
 
-<section class="player video-placeholder">
- <div class="video-ready">
-   <div class="playmark">▶</div>
-   <div class="readytext">動画</div>
- </div>
-</section>
+ <section class="video" aria-label="動画プレイヤー">
+   <video class="movie" controls playsinline preload="metadata">
+     <source src="movie.mov" type="video/quicktime">
+     このブラウザでは動画を再生できません。
+   </video>
+ </section>
 
-<div class="commentbar">
- <div class="input">コメントを入力する</div>
- <div class="commentcount"><div class="bubble">▰</div>2,728</div>
-</div>
+ <section class="comment">
+   <div class="comment-input">コメントを入力する</div>
+   <div class="comment-num"><div class="comment-icon"></div>2,728</div>
+ </section>
 
-<section class="info">
- <div class="title">【踊ってみた】謎の仮面ダンサー3人で話題の曲を踊ってみた</div>
- <div class="meta"><span>2026/11/29</span><span>▶ 25.2万</span><span>▰ 2,728</span><span>♡ 3.7万</span><b>もっと見る</b></div>
- <div class="heart">♡<small>329</small></div>
-</section>
+ <section class="detail">
+   <div class="title">【踊ってみた】仮面ダンサーで話題の曲を踊ってみた</div>
+   <div class="stats"><span>2026/11/29</span><span>▶ 25.2万</span><span>▰ 2,728</span><span>▰ 3.7万</span><b>もっと見る</b></div>
+   <div class="like"><div class="h">♡</div><strong>329</strong></div>
+ </section>
 
-<section class="creator">
- <div class="creatorpic">☺</div><div class="name">いりぽん先生</div><button class="follow">フォローする</button>
-</section>
+ <section class="author">
+   <div class="avatar"></div><div class="author-name">いりぽん先生</div><button class="follow">フォローする</button>
+ </section>
 
-<div class="support"><span class="flag">⚑</span><span>サポートして好きを伝えよう！</span><span class="register">登録する</span></div>
+ <section class="support">
+   <span class="flag">⚑</span><span>サポートして好きを伝えよう！</span><span class="reg">登録する</span>
+ </section>
 
-<nav class="actions">
- <div class="act"><div class="ico">▣</div>マイリスト</div>
- <div class="act"><div class="ico">🎁</div>ギフト</div>
- <div class="act"><div class="ico">🎉</div>応援</div>
- <div class="act"><div class="ico">●</div>共有</div>
- <div class="act"><div class="ico">▧</div>アプリで視聴</div>
- <div class="act"><div class="ico">•••</div>その他</div>
-</nav>
+ <nav class="actions">
+   <div class="action"><div class="ai">▣</div>マイリスト</div>
+   <div class="action"><div class="ai">♙</div>ギフト</div>
+   <div class="action"><div class="ai">♨</div>応援</div>
+   <div class="action"><div class="ai">●</div>共有</div>
+   <div class="action"><div class="ai">▧</div>アプリで視聴</div>
+   <div class="action"><div class="ai">•••</div>その他</div>
+ </nav>
 
-<section class="tags">
- <div class="taghead">ジャンル・タグ <span class="edit">✎ タグ編集</span></div>
- <div class="tagrow"><span class="tag">▦ ダンス</span><span class="tag">◆ 踊ってみた</span><span class="tag">◆ 仮面</span><span class="tag">◆ ニヤニヤ動画</span></div>
-</section>
-
-<div class="note">「ニヤニヤ動画」は架空の動画サービスです。実在する動画サービスとは関係ありません。</div>
+ <section class="tags">
+   <div class="tag-title">ジャンル・タグ <span class="edit">✎ タグ編集</span></div>
+   <div class="chips">
+     <span class="chip">▦ ダンス</span><span class="chip">◆ 踊ってみた</span><span class="chip">◆ いりぽん先生</span><span class="chip">◆ 仮面ダンス</span>
+   </div>
+ </section>
+ <div class="footnote">「ニヤニヤ動画」は架空の動画ページです。</div>
 </main>
 </body>
 </html>
