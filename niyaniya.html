@@ -14,8 +14,8 @@
 .player img{width:100%;height:100%;object-fit:cover;opacity:.92}
 .fakecomments{position:absolute;inset:0;color:#fff;font-weight:800;font-size:24px;text-shadow:1px 1px 2px #000;pointer-events:none}
 .fakecomments span{position:absolute;white-space:nowrap}.c1{top:8px;left:38px}.c2{top:54px;right:24px}.c3{top:104px;left:145px}.c4{top:158px;right:58px}.c5{top:210px;left:72px}
-.commentbar{height:88px;display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid #ddd;box-shadow:0 2px 5px #ddd}
-.input{height:58px;background:#eee;border-radius:32px;flex:1;color:#aaa;font-size:24px;font-weight:700;display:flex;align-items:center;padding:0 26px}
+.commentbar{height:62px;display:flex;align-items:center;padding:8px 16px;border-bottom:1px solid #ddd;box-shadow:0 2px 5px #ddd}
+.input{height:42px;background:#eee;border-radius:24px;flex:1;color:#aaa;font-size:18px;font-weight:700;display:flex;align-items:center;padding:0 22px}
 .commentcount{width:65px;text-align:center;font-size:15px}.bubble{font-size:30px;line-height:30px}
 .info{padding:14px 22px 4px;position:relative}.title{font-size:27px;line-height:1.3;font-weight:900;padding-right:76px;letter-spacing:-.5px}
 .meta{display:flex;gap:13px;align-items:center;color:#666;font-size:17px;margin-top:12px;font-weight:600;white-space:nowrap}
@@ -26,6 +26,12 @@
 .tags{padding:13px 22px 35px}.taghead{display:flex;align-items:center;font-size:24px;font-weight:900;margin-bottom:20px}.edit{margin-left:auto;background:#eee;border-radius:24px;padding:8px 16px;font-size:16px}
 .tagrow{display:flex;gap:12px;flex-wrap:wrap}.tag{background:#eee;border-radius:23px;padding:9px 17px;font-size:16px;font-weight:700}
 .note{padding:18px 22px 35px;color:#999;font-size:12px;border-top:1px solid #eee}
+
+.video-placeholder{background:#080808;justify-content:center}
+.video-ready{text-align:center;color:#777}
+.playmark{width:68px;height:68px;border:2px solid #666;border-radius:50%;display:grid;place-items:center;padding-left:5px;font-size:30px;margin:0 auto 10px}
+.readytext{font-size:14px;letter-spacing:.15em}
+
 @media(max-width:520px){
  .top{height:72px;padding:0 15px 13px}.logo{font-size:24px}.player{height:50vw;min-height:235px;max-height:355px}
  .fakecomments{font-size:20px}.title{font-size:23px}.meta{font-size:14px;gap:9px}.info{padding-left:18px}.creator{padding-left:18px;padding-right:18px}
@@ -40,14 +46,10 @@
  <div class="spacer"></div><div class="search">⌕</div><div class="avatar">☺</div>
 </header>
 
-<section class="player">
- <img src="image.png" alt="仮面をつけた踊り手の動画">
- <div class="fakecomments">
-  <span class="c1">うまい！？　　88888888</span>
-  <span class="c2">仮面かっこいい！！</span>
-  <span class="c3">これは伸びるｗｗｗ</span>
-  <span class="c4">センター何者だよ</span>
-  <span class="c5">ここ好き</span>
+<section class="player video-placeholder">
+ <div class="video-ready">
+   <div class="playmark">▶</div>
+   <div class="readytext">動画</div>
  </div>
 </section>
 
@@ -63,7 +65,7 @@
 </section>
 
 <section class="creator">
- <div class="creatorpic">☺</div><div class="name">仮面の踊り手</div><button class="follow">フォローする</button>
+ <div class="creatorpic">☺</div><div class="name">いりぽん先生</div><button class="follow">フォローする</button>
 </section>
 
 <div class="support"><span class="flag">⚑</span><span>サポートして好きを伝えよう！</span><span class="register">登録する</span></div>
