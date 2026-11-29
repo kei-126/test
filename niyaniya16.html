@@ -54,6 +54,13 @@ button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee
  .reset{display:none!important}
 }
 </style>
+
+<style>
+@media(max-width:800px){
+  .right{display:none!important}
+  .commentPanel,.commentHeader,.commentScroll{display:none!important}
+}
+</style>
 </head><body>
 <div class="top"><span>▣</span><span>動画</span><span>静画</span><span>生放送</span><span>チャンネル</span><span>大百科</span><span>実況</span><span>Nアニメ</span><span>その他⌄</span><span class="r">ログイン　｜　ニヤニヤ会員登録　●⌄</span></div>
 <header class="head"><span class="hamb"></span><span class="logo">ニコニコ動画</span><div class="search"></div></header>
@@ -116,7 +123,7 @@ function seed(){
  box.innerHTML=''; seen=0;
  ["うぽつ@心愛","うぽつ","うぽつ","ちっさいの。さんウィンク史上最多動画","うぽつー","うぽつ","うぽつ"].forEach((x,i)=>row(x,i<2?1:Math.floor(i/2)+1));
 }
-video.addEventListener('timeupdate',()=>{
+/* disabled comments for 16-view version */ video.addEventListener('timeupdate_disabled',()=>{
  const sec=Math.floor(video.currentTime);
  if(sec!==lastSecond){
   lastSecond=sec;
@@ -129,7 +136,7 @@ video.addEventListener('timeupdate',()=>{
 video.addEventListener('ended',()=>{lastSecond=-1});
 video.addEventListener('play',()=>{if(!counter)startCounter()});
 reset?.addEventListener('click',()=>{startCounter();video.currentTime=0;video.play()});
-seed(); startCounter();
+startCounter();
 video.play().catch(()=>{ /* autoplay may require a first user gesture on some browser settings */ });
 })();
 </script></body></html>
