@@ -7,8 +7,8 @@ button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee
 .title{font-size:21px;font-weight:800;line-height:1.5;margin:2px 9px 9px}.meta{display:flex;gap:15px;margin:0 9px;color:#666;font-size:14px}.views{font-weight:800;color:#444;display:inline-block;min-width:80px}.pulse{animation:p .18s ease}@keyframes p{50%{transform:scale(1.12);color:#000}}
 .creator{display:flex;align-items:center;margin:13px 9px;gap:11px}.avatar{width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,#e9e9e9 0 45%,#777 46% 58%,#333 59%)}.creator b{font-size:14px}.follow{margin-left:auto;border:0;background:#e7eef8;color:#0878d1;border-radius:5px;padding:10px 18px;font-weight:800}.support{border:0;background:#e9e9e9;border-radius:5px;padding:10px 16px;font-weight:700}.tags{display:flex;gap:9px;flex-wrap:wrap;margin:10px 9px}.tag{background:#e5e5e5;border-radius:20px;padding:8px 15px;font-size:13px;font-weight:700}
 .ad{height:320px;background:#fff;border-radius:9px;padding:16px}.adbox{height:100%;border-radius:3px;background:linear-gradient(135deg,#dedede,#f8f8f8);display:flex;align-items:center;justify-content:center;color:#aaa;font-size:12px}.comments{margin-top:16px;background:#fff;border-radius:9px}.chead{height:52px;padding:0 18px;display:flex;align-items:center;font-weight:800;border-bottom:1px solid #eee}.more{margin-left:auto;letter-spacing:3px}.comment{padding:15px 18px;color:#555;font-size:13px}.filter{display:inline-block;background:#eee;border-radius:18px;padding:7px 12px;margin-left:8px;font-weight:700;color:#333}.recHead{display:flex;align-items:center;gap:9px;margin:15px 0 11px;font-size:13px;font-weight:700}.badge{background:#444;color:#fff;border-radius:18px;padding:7px 13px}.rec{display:grid;grid-template-columns:198px 1fr;gap:12px;margin-bottom:14px}.thumb{height:112px;border-radius:5px;background:linear-gradient(135deg,#242424,#777);display:grid;place-items:center;color:#ddd;font-weight:800}.rt{font-size:14px;font-weight:700;line-height:1.45}.rm{font-size:12px;color:#777;margin-top:8px}
-.reset{position:fixed;bottom:12px;left:12px;border:1px solid #bbb;background:#fff;border-radius:5px;padding:8px 11px;font-size:11px;opacity:.12}.reset:hover{opacity:1}
-@media(max-width:800px){.top{display:none}.head{height:58px;padding:0 15px}.logo{font-size:21px}.search{width:43px;margin-left:auto}.search:after{right:17px}.search:before{right:12px}.layout{display:block;padding:0}.right{display:none}.player{border-radius:0}.toolbar{padding:0 10px}.pill:nth-child(n+5){display:none}.title{font-size:19px;margin:5px 15px 8px}.meta{margin:0 15px}.creator,.tags{margin-left:15px;margin-right:15px}.reset{display:none}}
+
+@media(max-width:800px){.top{display:none}.head{height:58px;padding:0 15px}.logo{font-size:21px}.search{width:43px;margin-left:auto}.search:after{right:17px}.search:before{right:12px}.layout{display:block;padding:0}.right{display:none}.player{border-radius:0}.toolbar{padding:0 10px}.pill:nth-child(n+5){display:none}.title{font-size:19px;margin:5px 15px 8px}.meta{margin:0 15px}.creator,.tags{margin-left:15px;margin-right:15px}}
 
 /* MV comment layout */
 .right{min-width:0;align-self:stretch}
@@ -113,7 +113,7 @@ button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee
   .commentHeader{height:48px;flex-basis:48px}
   .commentScroll{padding-top:4px}
   .recHead,.rec{display:none!important}
-  .reset{display:none!important}
+  
 }
 </style>
 
@@ -140,7 +140,7 @@ button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee
 }
 </style>
 </head><body>
-<div class="top"><span>▣</span><span>動画</span><span>静画</span><span>生放送</span><span>チャンネル</span><span>大百科</span><span>実況</span><span>Nアニメ</span><span>その他⌄</span><span class="r">ログイン　｜　ニコニコ会員登録　●⌄</span></div>
+<div class="top"><span>▣</span><span>動画</span><span>静画</span><span>生放送</span><span>チャンネル</span><span>大百科</span><span>実況</span><span>Nアニメ</span><span>その他⌄</span><span class="r">ログイン　｜　ニコニコ会員登録　<span class="pc-account-dot"></span><span class="pc-account-caret">⌄</span></span></div>
 <header class="head"><span class="hamb"></span><span class="logo">ニコニコ動画</span><div class="search"></div></header>
 <main class="layout"><section>
 <div class="player"><video id="video" autoplay muted loop playsinline preload="auto"><source src="movie.mp4" type="video/mp4"><source src="movie.mov" type="video/quicktime"></video><div id="danmaku" class="danmaku"></div></div>
@@ -167,7 +167,7 @@ button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee
 (()=>{
 const video=document.querySelector('#video'), views=document.querySelector('#views'),
 likes=document.querySelector('#likes'), comments=document.querySelector('#comments'),
-reset=document.querySelector('#reset'), box=document.querySelector('#commentScroll'),
+box=document.querySelector('#commentScroll'),
 stage=document.querySelector('#danmaku');
 const fmt=n=>n>=10000?(n/10000).toFixed(n>=100000?1:2).replace(/\.0$/,'')+'万':n.toLocaleString('ja-JP');
 let counter=null, seen=0, lastSecond=-1, track=0;
@@ -235,7 +235,6 @@ let commentTicker=setInterval(()=>{
 },420);
 
 video.addEventListener('play',()=>{if(!counter)startCounter()});
-reset?.addEventListener('click',()=>{startCounter();video.currentTime=0;video.play()});
 seed(); startCounter();
 video.play().catch(()=>{ /* autoplay may require a first user gesture on some browser settings */ });
 })();
@@ -266,20 +265,27 @@ video.play().catch(()=>{ /* autoplay may require a first user gesture on some br
 }
 </style>
 
+
+
 <style>
-/* PC header icon sizing — matched to NicoNico reference */
-header .user-icon,
-header .profile-icon,
-header .account-icon,
-.topbar .user-icon,
-.topbar .profile-icon,
-.topbar .account-icon,
-.header .user-icon,
-.header .profile-icon,
-.header .account-icon {
-  width:54px!important;
-  height:54px!important;
-  min-width:54px!important;
-  border-radius:50%!important;
+@media (orientation:landscape) and (min-aspect-ratio:4/5){
+  .top .r{display:flex;align-items:center;gap:5px}
+  .pc-account-dot{
+    display:inline-block;
+    width:20px;
+    height:20px;
+    min-width:20px;
+    border-radius:50%;
+    background:#aaa;
+    vertical-align:middle;
+    margin-left:5px;
+  }
+  .pc-account-caret{
+    display:inline-block;
+    font-size:17px;
+    line-height:20px;
+    color:#aaa;
+    transform:translateY(-1px);
+  }
 }
 </style>
