@@ -1,0 +1,135 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ニコニコ動画</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee;display:flex;align-items:center;padding:0 32px;font-size:12px;gap:12px}.top .r{margin-left:auto;color:#aaa}.head{height:61px;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;padding:0 35px;gap:24px}.hamb{width:22px;height:16px;position:relative;border-top:2px solid #222;border-bottom:2px solid #222}.hamb:after{content:"";position:absolute;left:0;right:0;top:5px;border-top:2px solid #222}.logo{font-size:27px;font-weight:900;letter-spacing:-1px}.search{width:400px;height:42px;border-radius:24px;background:#eee;margin-left:2px;position:relative}.search:after{content:"";position:absolute;right:24px;top:11px;width:12px;height:12px;border:3px solid #111;border-radius:50%}.search:before{content:"";position:absolute;right:19px;top:25px;width:9px;border-top:3px solid #111;transform:rotate(45deg)}
+.layout{display:grid;grid-template-columns:minmax(700px,1fr) 455px;gap:24px;max-width:1540px;margin:auto;padding:16px 24px 35px}.player{aspect-ratio:16/9;background:#000;border-radius:9px;overflow:hidden}.player video{width:100%;height:100%;object-fit:contain;display:block}
+.toolbar{height:58px;display:flex;align-items:center;gap:10px}.pill{height:42px;border:0;background:#e9e9e9;border-radius:23px;padding:0 18px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}.push{margin-left:auto}.svgico{width:20px;height:20px;display:block;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ico{display:none}.heart:before{content:"";position:absolute;left:2px;top:3px;width:12px;height:12px;border:2px solid #222;border-top:0;border-left:0;transform:rotate(45deg);border-radius:0 0 3px 0}.heart:after{content:"";position:absolute;left:3px;top:1px;width:8px;height:8px;border:2px solid #222;border-radius:50%;background:#e9e9e9;box-shadow:5px 0 0 -2px #e9e9e9,5px 0 0 0 #222}.share:before{content:"";position:absolute;width:5px;height:5px;border:2px solid #222;border-radius:50%;left:0;top:6px;box-shadow:12px -6px 0 -2px #f4f4f4,12px -6px 0 0 #222,12px 6px 0 -2px #f4f4f4,12px 6px 0 0 #222}.share:after{content:"";position:absolute;left:5px;top:7px;width:10px;height:8px;border-top:2px solid #222;border-bottom:2px solid #222;transform:skewY(-27deg)}
+.title{font-size:21px;font-weight:800;line-height:1.5;margin:2px 9px 9px}.meta{display:flex;gap:15px;margin:0 9px;color:#666;font-size:14px}.views{font-weight:800;color:#444;display:inline-block;min-width:80px}.pulse{animation:p .18s ease}@keyframes p{50%{transform:scale(1.12);color:#000}}
+.creator{display:flex;align-items:center;margin:13px 9px;gap:11px}.avatar{width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,#e9e9e9 0 45%,#777 46% 58%,#333 59%)}.creator b{font-size:14px}.follow{margin-left:auto;border:0;background:#e7eef8;color:#0878d1;border-radius:5px;padding:10px 18px;font-weight:800}.support{border:0;background:#e9e9e9;border-radius:5px;padding:10px 16px;font-weight:700}.tags{display:flex;gap:9px;flex-wrap:wrap;margin:10px 9px}.tag{background:#e5e5e5;border-radius:20px;padding:8px 15px;font-size:13px;font-weight:700}
+.ad{height:320px;background:#fff;border-radius:9px;padding:16px}.adbox{height:100%;border-radius:3px;background:linear-gradient(135deg,#dedede,#f8f8f8);display:flex;align-items:center;justify-content:center;color:#aaa;font-size:12px}.comments{margin-top:16px;background:#fff;border-radius:9px}.chead{height:52px;padding:0 18px;display:flex;align-items:center;font-weight:800;border-bottom:1px solid #eee}.more{margin-left:auto;letter-spacing:3px}.comment{padding:15px 18px;color:#555;font-size:13px}.filter{display:inline-block;background:#eee;border-radius:18px;padding:7px 12px;margin-left:8px;font-weight:700;color:#333}.recHead{display:flex;align-items:center;gap:9px;margin:15px 0 11px;font-size:13px;font-weight:700}.badge{background:#444;color:#fff;border-radius:18px;padding:7px 13px}.rec{display:grid;grid-template-columns:198px 1fr;gap:12px;margin-bottom:14px}.thumb{height:112px;border-radius:5px;background:linear-gradient(135deg,#242424,#777);display:grid;place-items:center;color:#ddd;font-weight:800}.rt{font-size:14px;font-weight:700;line-height:1.45}.rm{font-size:12px;color:#777;margin-top:8px}
+.reset{position:fixed;bottom:12px;left:12px;border:1px solid #bbb;background:#fff;border-radius:5px;padding:8px 11px;font-size:11px;opacity:.12}.reset:hover{opacity:1}
+@media(max-width:800px){.top{display:none}.head{height:58px;padding:0 15px}.logo{font-size:21px}.search{width:43px;margin-left:auto}.search:after{right:17px}.search:before{right:12px}.layout{display:block;padding:0}.right{display:none}.player{border-radius:0}.toolbar{padding:0 10px}.pill:nth-child(n+5){display:none}.title{font-size:19px;margin:5px 15px 8px}.meta{margin:0 15px}.creator,.tags{margin-left:15px;margin-right:15px}.reset{display:none}}
+
+/* MV comment layout */
+.right{min-width:0;align-self:stretch}
+.ad,.comments,.recHead,.rec{display:none!important}
+.commentPanel{height:100%;min-height:650px;background:#fff;border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
+.commentHeader{height:52px;flex:0 0 52px;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 18px;gap:13px;font-size:14px}
+.commentHeader .upmark{font-size:23px;line-height:1;transform:translateY(3px)}
+.commentHeader .dots{margin-left:auto;font-weight:900;letter-spacing:2px}
+.commentScroll{overflow:hidden;flex:1;padding:4px 7px 10px 18px;scroll-behavior:smooth}
+.crow{min-height:58px;padding:9px 34px 7px 10px;position:relative;font-size:14px;font-weight:650;line-height:1.2}
+.ctime{display:block;color:#aaa;font-size:12px;font-weight:600;margin-top:3px}
+.cface{position:absolute;right:5px;top:10px;width:23px;height:23px;border:2px solid #aaa;border-radius:50%}
+.cface:before,.cface:after{content:"";position:absolute;top:6px;width:2px;height:4px;background:#aaa;border-radius:2px}
+.cface:before{left:6px}.cface:after{right:6px}
+.cface i{position:absolute;left:5px;right:5px;bottom:4px;border-bottom:2px solid #aaa;height:4px;border-radius:50%}
+.cscore{position:absolute;right:11px;top:35px;font-size:11px;color:#666}
+.danmaku{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.player{position:relative}
+.fly{position:absolute;white-space:nowrap;color:#fff;font-weight:800;font-size:24px;text-shadow:-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111,1px 1px 0 #111;transform:translateX(0);animation:fly linear forwards}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 900px))}}
+</style>
+<style>
+@media(max-width:800px){
+ body{background:#fff}
+ .layout{display:block;padding:0 0 28px}
+ .right{display:block!important;margin:12px 12px 0}
+ .player{width:100%;aspect-ratio:16/9;border-radius:0;background:#000}
+ .player video{width:100%;height:100%;object-fit:contain}
+ .toolbar{padding:0 10px;height:54px;gap:7px;overflow:hidden}
+ .pill{height:38px;padding:0 13px;font-size:12px;white-space:nowrap}
+ .pill:nth-child(n+5){display:none}
+ .title{font-size:17px;line-height:1.45;margin:5px 14px 8px}
+ .meta{font-size:12px;margin:0 14px;gap:12px}
+ .creator{margin:14px;gap:9px}
+ .avatar{width:39px;height:39px}
+ .follow,.support{padding:8px 11px;font-size:12px}
+ .tags{margin:8px 14px 15px;gap:7px;overflow:hidden;flex-wrap:nowrap}
+ .tag{font-size:11px;padding:7px 11px;white-space:nowrap}
+ .commentPanel{height:420px;min-height:420px;border:1px solid #eee;border-radius:7px}
+ .commentHeader{height:47px;flex-basis:47px;padding:0 14px}
+ .crow{min-height:55px;font-size:13px;padding-left:7px}
+ .danmaku{display:none}
+ .reset{display:none!important}
+}
+</style>
+</head><body>
+<div class="top"><span>▣</span><span>動画</span><span>静画</span><span>生放送</span><span>チャンネル</span><span>大百科</span><span>実況</span><span>Nアニメ</span><span>その他⌄</span><span class="r">ログイン　｜　ニヤニヤ会員登録　●⌄</span></div>
+<header class="head"><span class="hamb"></span><span class="logo">ニコニコ動画</span><div class="search"></div></header>
+<main class="layout"><section>
+<div class="player"><video id="video" autoplay muted loop playsinline preload="auto"><source src="movie16.mov" type="video/mp4"><source src="movie16.mov" type="video/quicktime"></video><div id="danmaku" class="danmaku"></div></div>
+<div class="toolbar"><button class="pill push"><svg class="svgico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>いいね！ <span id="likes">1</span></button><button class="pill"><svg class="svgico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>共有</button><button class="pill">ニコニ広告</button><button class="pill">ギフト</button><button class="pill">•••</button></div>
+<div class="title">【踊ってみた】話題のダンスを踊ってみた【オリジナル振付】</div>
+<div class="meta"><span>2026/11/29</span><span><span style="font-size:12px">再生</span> <strong class="views" id="views">16</strong></span><span><span style="font-size:12px">コメント</span> <b id="comments">0</b></span></div>
+<div class="creator"><div class="avatar"></div><b>いりぽん先生</b><button class="follow">フォロー</button><button class="support">サポート</button></div>
+<div class="tags"><span class="tag">踊ってみた</span><span class="tag">オリジナル振付</span><span class="tag">ダンス</span><span class="tag">いりぽん先生</span><span class="tag">すごい</span></div>
+</section><aside class="right">
+<div class="commentPanel">
+  <div class="commentHeader"><span class="upmark">⌃</span><b>コメントリスト</b><span class="dots">•••</span></div>
+  <div class="commentScroll" id="commentScroll"></div>
+</div>
+</div>
+</aside></main>
+<button class="reset" id="reset">RESET COUNTER</button>
+<script>
+(()=>{
+const video=document.querySelector('#video'), views=document.querySelector('#views'),
+likes=document.querySelector('#likes'), comments=document.querySelector('#comments'),
+reset=document.querySelector('#reset'), box=document.querySelector('#commentScroll'),
+stage=document.querySelector('#danmaku');
+const fmt=n=>n>=10000?(n/10000).toFixed(n>=100000?1:2).replace(/\.0$/,'')+'万':n.toLocaleString('ja-JP');
+let counter=null, seen=0, lastSecond=-1, track=0;
+const pool=[
+"うぽつ","うぽつー","待ってた","きたああああ","好き","かっこいい！",
+"振付めっちゃ好き","ここ好き","衣装いいな","動き綺麗すぎる","これは伸びる",
+"何回でも見れる","サビ好きすぎる","888888888888","最高",
+"キレやばい","表情いい","ここ気持ちいい","もっと伸びろ","すごい",
+"この振り好き","中毒性ある","ループ止まらん","初見だけど好き","天才か",
+"編集もいいな","ラスサビ最高","88888888"
+];
+function row(text,sec){
+ const d=document.createElement('div'); d.className='crow';
+ const mm=String(Math.floor(sec/60)).padStart(2,'0'), ss=String(Math.floor(sec%60)).padStart(2,'0');
+ d.innerHTML=`${text}<span class="ctime">${mm}:${ss}</span><span class="cface"><i></i></span><span class="cscore">0</span>`;
+ box.appendChild(d);
+ while(box.children.length>13) box.removeChild(box.firstChild);
+ box.scrollTop=box.scrollHeight;
+}
+function fly(text){
+ const d=document.createElement('div'); d.className='fly'; d.textContent=text;
+ const h=Math.max(40,stage.clientHeight-45); track=(track+47)%h;
+ d.style.top=track+'px'; d.style.left=(stage.clientWidth+30)+'px';
+ d.style.animationDuration=(5.5+Math.random()*2.5)+'s';
+ stage.appendChild(d); setTimeout(()=>d.remove(),8500);
+}
+function add(sec){
+ const text=pool[Math.floor(Math.random()*pool.length)];
+ row(text,sec); fly(text); seen++; comments.textContent=fmt(seen);
+}
+function startCounter(){
+ clearInterval(counter);
+ views.textContent='16';
+ likes.textContent='1';
+}
+function seed(){
+ box.innerHTML=''; seen=0;
+ ["うぽつ@心愛","うぽつ","うぽつ","ちっさいの。さんウィンク史上最多動画","うぽつー","うぽつ","うぽつ"].forEach((x,i)=>row(x,i<2?1:Math.floor(i/2)+1));
+}
+video.addEventListener('timeupdate',()=>{
+ const sec=Math.floor(video.currentTime);
+ if(sec!==lastSecond){
+  lastSecond=sec;
+  // denser comments after the opening
+  add(sec);
+  if(sec>4 && sec%2===0) setTimeout(()=>add(sec),250);
+  if(sec>10 && sec%5===0) setTimeout(()=>add(sec),600);
+ }
+});
+video.addEventListener('ended',()=>{lastSecond=-1});
+video.addEventListener('play',()=>{if(!counter)startCounter()});
+reset?.addEventListener('click',()=>{startCounter();video.currentTime=0;video.play()});
+seed(); startCounter();
+video.play().catch(()=>{ /* autoplay may require a first user gesture on some browser settings */ });
+})();
+</script></body></html>
