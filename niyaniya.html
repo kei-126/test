@@ -29,7 +29,63 @@ button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee
 .player{position:relative}
 .fly{position:absolute;white-space:nowrap;color:#fff;font-weight:800;font-size:24px;text-shadow:-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111,1px 1px 0 #111;transform:translateX(0);animation:fly linear forwards}
 @keyframes fly{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 900px))}}
-</style></head><body>
+
+/* Visual refresh based on niyaniya16 */
+.top{height:38px;background:#202020}
+.head{height:66px;background:#fff;padding:0 28px;box-shadow:0 2px 7px rgba(0,0,0,.08);border-bottom:0}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
+.search{height:42px;background:#ededed}
+.layout{background:#f5f5f5;padding-top:18px}
+.player{border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+.toolbar{height:62px;gap:9px}
+.pill{height:42px;background:#e9e9e9;border-radius:22px;padding:0 17px;font-weight:750}
+.svgico{width:21px;height:21px}
+.title{font-size:21px;font-weight:850;letter-spacing:.1px}
+.meta{font-size:13px;color:#777}
+.creator{padding:5px 0 3px}
+.avatar{width:44px;height:44px}
+.follow,.support{display:none!important}
+.tags{margin-top:12px}
+.tag{background:#e7e7e7;padding:8px 15px}
+.commentPanel{background:#fff;border:1px solid #e8e8e8;box-shadow:none}
+.commentHeader{font-size:14px;background:#fff}
+.crow{font-weight:600}
+.premium,.premium-banner,.promo,.promo-banner{display:none!important}</style>
+<style>
+/* Portrait MV view: same polished language as niyaniya16, but this is the successful-video cut */
+@media (orientation:portrait), (max-aspect-ratio:4/5){
+  html{background:#222}
+  body{max-width:480px;margin:0 auto;background:#fff;min-height:100vh}
+  .top{display:none!important}
+  .head{height:64px;background:#202020;color:#fff;padding:0 17px;box-shadow:none}
+  .hamb{border-color:#fff}.hamb:after{border-color:#fff}
+  .logo{font-size:25px;color:#fff}
+  .search{margin-left:auto;width:38px;height:38px;background:transparent}
+  .search:after{border-color:#fff;right:11px;top:8px;width:14px;height:14px}
+  .search:before{border-color:#fff;right:6px;top:24px}
+  .layout{display:block;padding:0 0 28px;background:#fff}
+  .player{width:100%;aspect-ratio:16/9;border-radius:0;box-shadow:none}
+  .player video{width:100%;height:100%;object-fit:contain}
+  .danmaku{display:none}
+  .toolbar{height:58px;padding:0 12px;border-bottom:1px solid #e8e8e8;gap:8px;overflow:hidden}
+  .pill{height:40px;padding:0 13px;font-size:12px;flex:0 0 auto}
+  .pill:nth-of-type(n+5){display:none}
+  .title{font-size:18px;line-height:1.4;margin:13px 15px 7px}
+  .meta{margin:0 15px;font-size:13px;gap:11px}
+  .creator{margin:16px 15px 10px}
+  .avatar{width:42px;height:42px}
+  .creator b{font-size:15px}
+  .tags{margin:12px 15px 18px;gap:7px;flex-wrap:nowrap;overflow:hidden}
+  .tag{font-size:11px;padding:7px 11px;white-space:nowrap}
+  .right{display:block!important;margin:0 12px}
+  .commentPanel{height:390px;min-height:390px;border-radius:8px}
+  .commentHeader{height:48px;flex-basis:48px}
+  .commentScroll{padding-top:4px}
+  .recHead,.rec{display:none!important}
+  .reset{display:none!important}
+}
+</style>
+</head><body>
 <div class="top"><span>▣</span><span>動画</span><span>静画</span><span>生放送</span><span>チャンネル</span><span>大百科</span><span>実況</span><span>Nアニメ</span><span>その他⌄</span><span class="r">ログイン　｜　ニヤニヤ会員登録　●⌄</span></div>
 <header class="head"><span class="hamb"></span><span class="logo">ニコニコ動画</span><div class="search"></div></header>
 <main class="layout"><section>
@@ -37,7 +93,7 @@ button{font:inherit;color:inherit}.top{height:36px;background:#202020;color:#eee
 <div class="toolbar"><button class="pill push"><svg class="svgico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>いいね！ <span id="likes">1</span></button><button class="pill"><svg class="svgico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>共有</button><button class="pill">ニコニ広告</button><button class="pill">ギフト</button><button class="pill">•••</button></div>
 <div class="title">【踊ってみた】話題のダンスを踊ってみた【オリジナル振付】</div>
 <div class="meta"><span>2026/11/29</span><span><span style="font-size:12px">再生</span> <strong class="views" id="views">16</strong></span><span><span style="font-size:12px">コメント</span> <b id="comments">0</b></span></div>
-<div class="creator"><div class="avatar"></div><b>いりぽん先生</b><button class="follow">フォロー</button><button class="support">サポート</button></div>
+<div class="creator"><div class="avatar"></div><b>いりぽん先生</b></div>
 <div class="tags"><span class="tag">踊ってみた</span><span class="tag">オリジナル振付</span><span class="tag">ダンス</span><span class="tag">いりぽん先生</span><span class="tag">すごい</span></div>
 </section><aside class="right">
 <div class="commentPanel">
@@ -112,4 +168,19 @@ reset?.addEventListener('click',()=>{startCounter();video.currentTime=0;video.pl
 seed(); startCounter();
 video.play().catch(()=>{ /* autoplay may require a first user gesture on some browser settings */ });
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const applyPortraitCount=()=>{
+   const portrait=matchMedia('(orientation: portrait)').matches || innerWidth/innerHeight<=0.8;
+   const v=document.getElementById('views');
+   const l=document.getElementById('likes');
+   if(portrait && v){ v.textContent='30.2万'; if(l) l.textContent='1.3万'; }
+ };
+ addEventListener('resize',applyPortraitCount);
+ addEventListener('orientationchange',()=>setTimeout(applyPortraitCount,100));
+ addEventListener('DOMContentLoaded',applyPortraitCount);
+ setInterval(applyPortraitCount,500);
+})();
+</script>
+</body></html>
