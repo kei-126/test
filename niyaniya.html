@@ -176,13 +176,19 @@ function add(sec){
  row(text,sec); fly(text); seen++; comments.textContent=fmt(seen);
 }
 function startCounter(){
- clearInterval(counter); let n=16,k=0;
- views.textContent='16'; likes.textContent='1';
+ clearInterval(counter);
+ let n=16,k=0;
+ views.textContent='16';
+ if(likes) likes.textContent='1';
  counter=setInterval(()=>{
-  k++; const a=k<7?Math.floor(15+Math.random()*80):k<18?Math.floor(250+Math.random()*1700):Math.floor(3000+Math.random()*14000);
-  n=Math.min(528431,n+a); views.textContent=fmt(n); likes.textContent=fmt(Math.max(1,Math.floor(n*.043)));
-  views.classList.remove('pulse'); void views.offsetWidth; views.classList.add('pulse');
-  if(n>=528431){clearInterval(counter);counter=null}
+   k++;
+   const a=k<7?Math.floor(15+Math.random()*80):
+           k<18?Math.floor(250+Math.random()*1700):
+           Math.floor(3000+Math.random()*14000);
+   n=Math.min(528431,n+a);
+   views.textContent=fmt(n);
+   if(likes) likes.textContent=fmt(Math.max(1,Math.floor(n*.043)));
+   if(n>=528431){clearInterval(counter);counter=null}
  },350);
 }
 function seed(){
@@ -212,7 +218,7 @@ video.play().catch(()=>{ /* autoplay may require a first user gesture on some br
    const portrait=matchMedia('(orientation: portrait)').matches || innerWidth/innerHeight<=0.8;
    const v=document.getElementById('views');
    const l=document.getElementById('likes');
-   if(portrait && v){ v.textContent='30.2万'; if(l) l.textContent='1.3万'; }
+   if(portrait && v){ v.textContent='30万'; if(l) l.textContent='1.3万'; }
  };
  addEventListener('resize',applyPortraitCount);
  addEventListener('orientationchange',()=>setTimeout(applyPortraitCount,100));
