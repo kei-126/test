@@ -369,7 +369,8 @@ const pool=[
 ];
 function row(text,sec){
  const d=document.createElement('div'); d.className='crow';
- const mm=String(Math.floor(sec/60)).padStart(2,'0'), ss=String(Math.floor(sec%60)).padStart(2,'0');
+ const displaySec=32*60+5+Math.floor(sec);
+ const mm=String(Math.floor(displaySec/60)).padStart(2,'0'), ss=String(displaySec%60).padStart(2,'0');
  d.innerHTML=`${text}<span class="ctime">${mm}:${ss}</span><span class="cface"><i></i></span><span class="cscore">0</span>`;
  box.appendChild(d);
  while(box.children.length>13) box.removeChild(box.firstChild);
@@ -404,7 +405,7 @@ function startCounter(){
 }
 function seed(){
  box.innerHTML=''; seen=0;
- ["後ろw","後ろ後ろwwww","やばいwwww","リア充しね","神回wwwww","後ろ見ろwwww","後ろの二人wwww"].forEach((x,i)=>row(x,i<2?1:Math.floor(i/2)+1));
+ ["後ろw","後ろ後ろwwww","やばいwwww","リア充しね","神回wwwww","後ろ見ろwwww","後ろの二人wwww"].forEach((x,i)=>row(x,Math.floor(i/2)));
 }
 video.addEventListener('timeupdate',()=>{
  const sec=Math.floor(video.currentTime);
